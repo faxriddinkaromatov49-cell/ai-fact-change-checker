@@ -1,5 +1,7 @@
 # ai-edit-guard
 
+[![test](https://github.com/faxriddinkaromatov49-cell/ai-edit-guard/actions/workflows/test.yml/badge.svg)](https://github.com/faxriddinkaromatov49-cell/ai-edit-guard/actions/workflows/test.yml)
+
 **Stop AI from changing facts when it edits your text.** Catches the numbers, dates, links and quotes that Claude Code, Codex, Cursor or ChatGPT silently changed.
 
 ![A text is rewritten by an AI. Two durations are swapped and 1.4 million becomes 1.4 billion. ai-edit-guard lists both.](assets/demo.gif)

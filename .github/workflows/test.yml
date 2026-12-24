@@ -13,11 +13,19 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "${{ matrix.node }}" }
       - run: npm test
-  own-readme:
-    if: github.event_name == 'pull_request'
+  action:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+      - name: Make a commit that changes a fact
+        run: |
+          git config user.name test && git config user.email test@example.org
+          sed -i 's/36 days/38 days/' demo/before.md && git commit -qam "change a fact"
+      - id: strict
+        uses: ./
+        continue-on-error: true
+        with: { base: HEAD~1 }
       - uses: ./
-        with: { fail: "false" }
+        with: { base: HEAD~1, fail: "false" }
+      - name: The first must have failed
+        run: test "${{ steps.strict.outcome }}" = failure
