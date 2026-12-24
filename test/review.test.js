@@ -49,7 +49,8 @@ test("hostile or large input is quick", () => {
     ["1,".repeat(200000), "a.md"], ["1.".repeat(200000), "a.md"], ["12 ".repeat(200000), "a.md"], [" ".repeat(300000), "a.md"], ["1" + "\n".repeat(200000), "a.md"], ["-".repeat(200000), "a.md"], ["A".repeat(200000), "a.md"], ["0".repeat(200000), "a.md"], ["A-".repeat(100000), "a.md"]]) {
     const t = Date.now();
     extract(s, file);
-    assert.ok(Date.now() - t < 5000, `${s.slice(0, 12)} ${Date.now() - t} ms`);
+    // these take 1 to 2 s here and up to 6 s on a busy CI machine; quadratic work would take minutes
+    assert.ok(Date.now() - t < 20000, `${s.slice(0, 12)} ${Date.now() - t} ms`);
   }
 });
 test("file names cannot give orders to the GitHub runner", () => {
