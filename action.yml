@@ -1,0 +1,38 @@
+name: ai-edit-guard
+description: Shows in a pull request which numbers, dates, links and quotations changed
+branding: { icon: lock, color: blue }
+inputs:
+  base:
+    description: Commit or branch to compare with. Default is the point where the pull request started.
+    default: ""
+  paths:
+    description: Git pathspecs, separated by line breaks. Default is Markdown, text, HTML, CSV and JSON.
+    default: ""
+  fail:
+    description: "true: a changed fact fails the check. false: it is only shown."
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base || github.event.pull_request.base.sha || github.event.before }}
+        PATHS: ${{ inputs.paths }}
+        FAIL: ${{ inputs.fail }}
+      run: |
+        set +e
+        out="$RUNNER_TEMP/ai-edit-guard.txt"
+        from=$(git rev-parse --verify --quiet --end-of-options "$BASE^{commit}") && from=$(git merge-base "$from" HEAD)
+        if [ -z "$from" ]; then echo "::error::ai-edit-guard does not find the base commit. Use actions/checkout with fetch-depth: 0"; exit 2; fi
+        args=(--github --from "$from" --to HEAD)
+        list=()
+        while IFS= read -r p; do
+          p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"
+          [ -n "$p" ] && list+=("$p")
+        done <<< "$PATHS"
+        if [ "${#list[@]}" -gt 0 ]; then args+=(-- "${list[@]}"); fi
+        node "$GITHUB_ACTION_PATH/bin/ai-edit-guard.js" "${args[@]}" > "$out"; code=$?
+        cat "$out"
+        { echo '### ai-edit-guard'; echo '~~~text'; grep -v '^::' "$out" | sed 's/~~~/~ ~ ~/g' | head -c 60000; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+        if [ "$code" = 1 ]; then case "$FAIL" in [Ff]alse|FALSE|no|0) exit 0;; esac; fi
+        exit "$code"

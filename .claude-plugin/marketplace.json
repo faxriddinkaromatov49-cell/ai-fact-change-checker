@@ -1,0 +1,12 @@
+{
+  "name": "ai-edit-guard",
+  "description": "Let the AI edit the words, keep the facts",
+  "owner": { "name": "ai-edit-guard contributors" },
+  "plugins": [
+    {
+      "name": "ai-edit-guard",
+      "source": "./",
+      "description": "When Claude finishes, checks that no number, date, link or quotation changed without you asking for it."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+- id: ai-edit-guard
+  name: ai-edit-guard
+  description: Numbers, dates, links and quotations still say what they said
+  entry: ai-edit-guard
+  language: node
+  pass_filenames: false
+  always_run: true
