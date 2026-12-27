@@ -2,10 +2,10 @@
   "description": "Remembers the facts when a session starts and compares them when Claude stops",
   "hooks": {
     "SessionStart": [
-      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/bin/ai-edit-guard.js", "hook"], "timeout": 30 }] }
+      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/bin/ai-fact-change-checker.js", "hook"], "timeout": 30 }] }
     ],
     "Stop": [
-      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/bin/ai-edit-guard.js", "hook"], "timeout": 60 }] }
+      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/bin/ai-fact-change-checker.js", "hook"], "timeout": 60 }] }
     ]
   }
 }

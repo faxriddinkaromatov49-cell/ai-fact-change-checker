@@ -1,8 +1,8 @@
 "use strict";
-/* How much does ai-edit-guard catch, and how often does it cry wolf?
+/* How much does ai-fact-change-checker catch, and how often does it cry wolf?
    node bench/bench.js DIR [seed]     DIR: any folder with .md files
-   Every trial damages (or only rearranges) one real file and asks ai-edit-guard about it. Damage is done with plain
-   string surgery that knows nothing about how ai-edit-guard finds facts, so its blind spots count against it. */
+   Every trial damages (or only rearranges) one real file and asks ai-fact-change-checker about it. Damage is done with plain
+   string surgery that knows nothing about how ai-fact-change-checker finds facts, so its blind spots count against it. */
 const fs = require("fs"), path = require("path");
 const { extract } = require("../src/extract.js"), { compare } = require("../src/compare.js");
 

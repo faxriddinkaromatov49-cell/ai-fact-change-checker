@@ -13,7 +13,7 @@ const git = (cwd, args, opts = {}) =>
 
 function root(cwd) {
   try { return git(cwd, ["rev-parse", "--show-toplevel"]).trim(); }
-  catch (e) { throw new UserError(e.code === "ENOENT" ? "git was not found" : "this is not a git repository. To compare two files: ai-edit-guard old.md new.md"); }
+  catch (e) { throw new UserError(e.code === "ENOENT" ? "git was not found" : "this is not a git repository. To compare two files: ai-fact-change-checker old.md new.md"); }
 }
 function commit(cwd, ref) {
   try { return git(cwd, ["rev-parse", "--verify", "--quiet", "--end-of-options", ref + "^{commit}"]).trim(); }

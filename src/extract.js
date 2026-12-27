@@ -146,7 +146,7 @@ function visible(text, file) {
       .replace(/\*\*|__|`/g, (m) => "\u2060".repeat(m.length)); // **36** is 36
   }
   if (/\.json|\.csv$/i.test(file)) t = separate(t, file);
-  t = t.split("\n").map((l) => (l.includes("ai-edit-guard-ignore") ? blank(l) : l)).join("\n");
+  t = t.split("\n").map((l) => (l.includes("ai-fact-change-checker-ignore") ? blank(l) : l)).join("\n");
   return t;
 }
 

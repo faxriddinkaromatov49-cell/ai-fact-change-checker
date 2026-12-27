@@ -1,10 +1,10 @@
 {
-  "name": "ai-edit-guard",
-  "version": "0.1.0",
-  "description": "Stop AI from changing facts. Catches numbers, dates, links and quotes that an AI edit silently changed.",
+  "name": "ai-fact-change-checker",
+  "version": "0.2.0",
+  "description": "AI fact change checker: compares a text before and after an AI edit and lists the numbers, dates, links and quotes that changed.",
   "license": "MIT",
   "bin": {
-    "ai-edit-guard": "bin/ai-edit-guard.js"
+    "ai-fact-change-checker": "bin/ai-fact-change-checker.js"
   },
   "files": [
     "bin",
@@ -17,21 +17,26 @@
     "test": "node --test"
   },
   "keywords": [
-    "claude-code",
+    "ai-fact-checker",
+    "fact-checker",
+    "fact-checking",
+    "ai-text-compare",
+    "text-compare",
+    "claude-skill",
+    "claude-code-skill",
     "claude-code-plugin",
     "claude-code-hooks",
-    "ai-agents",
-    "llm",
     "ai-hallucination",
-    "guardrails",
-    "fact-checking",
     "ai-writing",
-    "documentation",
+    "proofreading",
+    "guardrails",
+    "chatgpt",
+    "llm",
     "github-action",
     "cli"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/faxriddinkaromatov49-cell/ai-edit-guard.git"
+    "url": "git+https://github.com/faxriddinkaromatov49-cell/ai-fact-change-checker.git"
   }
 }

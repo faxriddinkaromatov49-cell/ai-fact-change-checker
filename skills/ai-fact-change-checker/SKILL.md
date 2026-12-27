@@ -1,14 +1,14 @@
 ---
-name: ai-edit-guard
+name: ai-fact-change-checker
 description: Check that an edit, rewrite, translation or redesign kept every number, date, link and quotation. Use after changing existing prose, data tables or page text, and when the user asks whether the facts are still the same.
 ---
 
 Run it in the repository (Node 18 or later, no install):
 
-    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-edit-guard.js"                      # against the last commit
-    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-edit-guard.js" --from main          # against a branch
-    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-edit-guard.js" old.md new.md        # two files
-    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-edit-guard.js" -- 'src/data.js'     # files it skips by default, such as code
+    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-fact-change-checker.js"                      # against the last commit
+    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-fact-change-checker.js" --from main          # against a branch
+    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-fact-change-checker.js" old.md new.md        # two files
+    node "${CLAUDE_PLUGIN_ROOT}/bin/ai-fact-change-checker.js" -- 'src/data.js'     # files it skips by default, such as code
 
 Read each finding in the file itself, then:
 

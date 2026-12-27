@@ -3,13 +3,13 @@
 const fs = require("fs");
 const { checkGit, checkFiles, UserError } = require("../src/git.js"), report = require("../src/report.js");
 
-const HELP = `ai-edit-guard: did the edit change a number, a date, a link or a quotation?
+const HELP = `ai-fact-change-checker: did the edit change a number, a date, a link or a quotation?
 
-  ai-edit-guard                      working tree against the last commit
-  ai-edit-guard --from main          against a branch, tag or commit
-  ai-edit-guard --from v1 --to v2    one commit against another
-  ai-edit-guard old.md new.md        two files, no git needed
-  ai-edit-guard -- 'docs/*.md' app.js   only these paths (git pathspecs, any text file)
+  ai-fact-change-checker                      working tree against the last commit
+  ai-fact-change-checker --from main          against a branch, tag or commit
+  ai-fact-change-checker --from v1 --to v2    one commit against another
+  ai-fact-change-checker old.md new.md        two files, no git needed
+  ai-fact-change-checker -- 'docs/*.md' app.js   only these paths (git pathspecs, any text file)
 
   --strict       new facts fail too
   --no-new       do not list new facts
@@ -18,7 +18,7 @@ const HELP = `ai-edit-guard: did the edit change a number, a date, a link or a q
   --version, --help
 
 Exit code: 0 all old facts are there, 1 some are not, 2 could not check.
-A line that contains "ai-edit-guard-ignore" is skipped.`;
+A line that contains "ai-fact-change-checker-ignore" is skipped.`;
 
 function parse(argv) {
   const o = { paths: [], files: [] };
@@ -28,7 +28,7 @@ function parse(argv) {
     else if (a === "--from" || a === "--to") { if (!argv[i + 1] || argv[i + 1].startsWith("-")) throw new UserError(`${a} needs a commit, branch or tag`); o[a.slice(2)] = argv[++i]; }
     else if (a === "-h" || a === "--help") o.help = true;
     else if (["--strict", "--no-new", "--json", "--github", "--version"].includes(a)) o[a.slice(2)] = true;
-    else if (a.startsWith("-")) throw new UserError(`unknown option ${a}. See ai-edit-guard --help`);
+    else if (a.startsWith("-")) throw new UserError(`unknown option ${a}. See ai-fact-change-checker --help`);
     else o.files.push(a);
   }
   return o;
@@ -38,7 +38,7 @@ function main() {
     try {
       const out = require("../src/hook.js").hook(JSON.parse(fs.readFileSync(0, "utf8")));
       if (out) console.log(JSON.stringify(out));
-    } catch (e) { if (process.env.AI_EDIT_GUARD_DEBUG) console.error(e); }
+    } catch (e) { if (process.env.AI_FACT_CHANGE_CHECKER_DEBUG) console.error(e); }
     return 0;
   }
   const o = parse(process.argv.slice(2));
@@ -55,4 +55,4 @@ function main() {
   return r.findings.some((x) => o.strict || report.isBad(x)) ? 1 : r.skipped.length ? 2 : 0;
 }
 try { process.exitCode = main(); }
-catch (e) { console.error("ai-edit-guard: " + (e instanceof UserError ? e.message : e.stack)); process.exitCode = 2; }
+catch (e) { console.error("ai-fact-change-checker: " + (e instanceof UserError ? e.message : e.stack)); process.exitCode = 2; }
