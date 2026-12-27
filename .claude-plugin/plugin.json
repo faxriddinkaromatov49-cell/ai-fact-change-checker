@@ -1,8 +1,8 @@
 {
-  "name": "ai-edit-guard",
-  "version": "0.1.0",
+  "name": "ai-fact-change-checker",
+  "version": "0.2.0",
   "description": "When Claude finishes, checks that no number, date, link or quotation changed without you asking for it.",
-  "author": { "name": "ai-edit-guard contributors" },
+  "author": { "name": "ai-fact-change-checker contributors" },
   "license": "MIT",
-  "keywords": ["facts", "writing", "documentation", "guardrail"]
+  "keywords": ["fact-checker", "text-compare", "ai-writing", "proofreading", "documentation", "guardrail"]
 }

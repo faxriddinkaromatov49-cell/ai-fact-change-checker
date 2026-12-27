@@ -41,7 +41,7 @@ test("what is not content is not a fact", () => {
   is("1. first\n2. second", []);
   is('<div class="col-6"><h2>36</h2><img width="80" alt="8 cars"></div><script>var a = 7</script>', ["36", "8"], "a.html");
   is("<!-- 5 --> 6", ["6"]);
-  is("7 ai-edit-guard-ignore\n8", ["8"]);
+  is("7 ai-fact-change-checker-ignore\n8", ["8"]);
 });
 test("line numbers survive the masking", () => {
   const f = extract("<!-- a\nb -->\n\n5 cars\r\n6 cars");

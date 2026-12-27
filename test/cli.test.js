@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), os = require("os"), path = require("path");
 const { spawnSync, execFileSync } = require("child_process");
-const BIN = path.join(__dirname, "../bin/ai-edit-guard.js");
+const BIN = path.join(__dirname, "../bin/ai-fact-change-checker.js");
 const data = fs.mkdtempSync(path.join(os.tmpdir(), "ff-data-"));
 
 function repo(files) {
@@ -54,7 +54,7 @@ test("two files, json, annotations", () => {
   const j = JSON.parse(r.run(["a.md", "b.md", "--json"]).out);
   assert.equal(j.ok, false);
   assert.deepEqual(j.findings[0].old, { file: "b.md", line: 1, kind: "number", text: "36 months" });
-  assert.match(r.run(["a.md", "b.md", "--github"]).out, /^::error file=b\.md,line=1,title=ai-edit-guard%3A changed::36 months → 38 months/);
+  assert.match(r.run(["a.md", "b.md", "--github"]).out, /^::error file=b\.md,line=1,title=ai-fact-change-checker%3A changed::36 months → 38 months/);
 });
 test("hook: speaks once, also after a commit, and not about what was there before", () => {
   const r = repo({ "a.md": "It costs 36 months.\nThere are 8 cars.\n" });

@@ -1,4 +1,4 @@
-name: ai-edit-guard
+name: ai-fact-change-checker
 description: Shows in a pull request which numbers, dates, links and quotations changed
 branding: { icon: lock, color: blue }
 inputs:
@@ -21,9 +21,9 @@ runs:
         FAIL: ${{ inputs.fail }}
       run: |
         set +e
-        out="$RUNNER_TEMP/ai-edit-guard.txt"
+        out="$RUNNER_TEMP/ai-fact-change-checker.txt"
         from=$(git rev-parse --verify --quiet --end-of-options "$BASE^{commit}") && from=$(git merge-base "$from" HEAD)
-        if [ -z "$from" ]; then echo "::error::ai-edit-guard does not find the base commit. Use actions/checkout with fetch-depth: 0"; exit 2; fi
+        if [ -z "$from" ]; then echo "::error::ai-fact-change-checker does not find the base commit. Use actions/checkout with fetch-depth: 0"; exit 2; fi
         args=(--github --from "$from" --to HEAD)
         list=()
         while IFS= read -r p; do
@@ -31,8 +31,8 @@ runs:
           [ -n "$p" ] && list+=("$p")
         done <<< "$PATHS"
         if [ "${#list[@]}" -gt 0 ]; then args+=(-- "${list[@]}"); fi
-        node "$GITHUB_ACTION_PATH/bin/ai-edit-guard.js" "${args[@]}" > "$out"; code=$?
+        node "$GITHUB_ACTION_PATH/bin/ai-fact-change-checker.js" "${args[@]}" > "$out"; code=$?
         cat "$out"
-        { echo '### ai-edit-guard'; echo '~~~text'; grep -v '^::' "$out" | sed 's/~~~/~ ~ ~/g' | head -c 60000; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+        { echo '### ai-fact-change-checker'; echo '~~~text'; grep -v '^::' "$out" | sed 's/~~~/~ ~ ~/g' | head -c 60000; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
         if [ "$code" = 1 ]; then case "$FAIL" in [Ff]alse|FALSE|no|0) exit 0;; esac; fi
         exit "$code"

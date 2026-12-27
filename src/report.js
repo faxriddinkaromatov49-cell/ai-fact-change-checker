@@ -50,7 +50,7 @@ const json = (r) => JSON.stringify({ ok: !r.findings.some(isBad), files: r.files
 const esc = (s) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A"), escP = (s) => esc(s).replace(/:/g, "%3A").replace(/,/g, "%2C");
 const github = (r) => r.findings.map((x) => {
   const f = x.now || x.old;
-  return `::${isBad(x) ? "error" : "notice"} file=${escP(f.file)}${x.now ? `,line=${f.line}` : ""},title=${escP("ai-edit-guard: " + x.type)}::${esc(lineOf(x))}`;
+  return `::${isBad(x) ? "error" : "notice"} file=${escP(f.file)}${x.now ? `,line=${f.line}` : ""},title=${escP("ai-fact-change-checker: " + x.type)}::${esc(lineOf(x))}`;
 }).join("\n");
 
 module.exports = { text, json, github, isBad, lineOf, where };
